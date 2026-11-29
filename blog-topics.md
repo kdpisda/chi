@@ -400,3 +400,21 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: direction maximize is honored by every score comparison, but the evaluator drops any sample <= 0 regardless of direction (runner.py:137, sample.py:39), so a signed metric (percent faster than reference) leaves a run with no baseline and no champion. Three pack copies (throughput, percent, ratio) replayed offline; fix is a positive-by-construction ratio.
   evidence: chi/eval/runner.py:133-140, chi/eval/sample.py:39, chi/store/ledger.py:56-64, chi/eval/noise.py, chi/director/review.py:31-41, chi/eval/autosubmit.py:58-63, chi/eval/holdout.py:81-87, scripted runs on optimize_function copies
   added: 2026-11-28 by the blog routine (from angles.md maximizesign; X post 10-28 text not reused; yesterday was Guide/BOFU, so gap-analysis-roadmap (Release, no newly shipped evidence) was passed over again)
+
+- id: auto-submit-no-floor
+  status: published 2026-11-29 /blog/auto-submit-agent-loop-leaderboard/
+  category: Case study
+  funnel: TOFU
+  query: "auto-submit from an agent loop"
+  angle: AutoSubmitter's floor is current_best (default None), not the measured baseline, so the first scored candidate is submitted even if it is a regression, and the 1-per-1800s gate then rations the real wins. ration_per_window/ration_window_seconds are never read, the gate is per process, and auto-submit fires before the holdout gate. Docs (problems.md, security.md) say "beats the champion by more than the measured noise" and "require a human".
+  evidence: chi/eval/autosubmit.py:48,50,58-60,81, chi/orchestrator/loop.py:128-145,258-265,442-444, chi/config.py:115-119, chi/eval/popcorn.py:65, chi/eval/submission.py:86-99, website/content/docs/problems.md:81-88, $0 scripted runs on an overfit_demo copy with a logging submit_cmd 2026-11-29
+  added: 2026-11-29 by the blog routine (from angles.md autosubmitseed + submitbeforegate; yesterday was Deep dive/MOFU; every open topic failed rotation, waited on an unlanded fix, or cannibalized chi-vs-pi)
+
+- id: auto-submit-floor-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "agent loop auto-submit regression guard"
+  angle: Once main seeds AutoSubmitter with the measured baseline when current_best is unset, passes ration_per_window/ration_window_seconds to the gate, and holds submission until the holdout verdict on packs with a holdout, a short before/after post rerunning the 2026-11-29 fake-submit repros.
+  evidence: chi/eval/autosubmit.py, chi/orchestrator/loop.py:128-145, chi/eval/popcorn.py:65, fix commit, rerun of the as-noseed/as-seeded/as-overfit scripted runs (overfit_demo copy, fake_submit.py logging submit_cmd)
+  added: 2026-11-29 by the blog routine
