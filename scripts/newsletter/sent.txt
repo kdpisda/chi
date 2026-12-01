@@ -31,6 +31,7 @@
 /blog/run-coding-agent-unattended-overnight/
 /blog/sandbox-ai-coding-agents-safely/
 /blog/speed-up-slow-test-suite-ai-agent/
+/blog/ssrf-ai-agent-fetch-tool/
 /blog/steer-autonomous-coding-agent-mid-run/
 /blog/stop-coding-agent-looping/
 /blog/test-agent-harness-without-api-key/
