@@ -418,3 +418,21 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main seeds AutoSubmitter with the measured baseline when current_best is unset, passes ration_per_window/ration_window_seconds to the gate, and holds submission until the holdout verdict on packs with a holdout, a short before/after post rerunning the 2026-11-29 fake-submit repros.
   evidence: chi/eval/autosubmit.py, chi/orchestrator/loop.py:128-145, chi/eval/popcorn.py:65, fix commit, rerun of the as-noseed/as-seeded/as-overfit scripted runs (overfit_demo copy, fake_submit.py logging submit_cmd)
   added: 2026-11-29 by the blog routine
+
+- id: operator-ssrf-secret-guards
+  status: published 2026-12-01 /blog/ssrf-ai-agent-fetch-tool/
+  category: Deep dive
+  funnel: MOFU
+  query: "SSRF in an AI agent fetch tool"
+  angle: The operator's fetch tool blocks internal hosts with an is_private/loopback/link-local/reserved/multicast deny-list after getaddrinfo, and explore refuses secrets by file name. 100.100.100.200 (Alibaba ECS metadata, in 100.64.0.0/10 where is_private and is_global are both False) passes; a second resolution at connect time lets DNS rebinding through; 13 of 22 credential-style files are read. Fixes: is_global allow test, connect to the validated IP, scope explore to session dirs.
+  evidence: chi/session/operator.py:272-282,285-315,318-341,344-384,475-485, website/content/docs/security.md:83-85, SECURITY.md:29-30, angles.md operatorguards, $0 scripted checks 2026-12-01 (_blocked_host table, stub-resolver rebind, fake-home explore table, CliOperatorChat scripted chain with stub opener), Alibaba Cloud ECS metadata doc, Python ipaddress docs, OWASP SSRF cheat sheet
+  added: 2026-12-01 by the blog routine (from angles.md operatorguards, drafted for X but never posted; yesterday was Case study/TOFU; every open topic waits on an unlanded fix, has no new evidence, or cannibalizes chi-vs-pi)
+
+- id: operator-guards-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "AI agent fetch tool DNS rebinding fix"
+  angle: Once main switches _blocked_host to an is_global allow test, pins the connection to the validated IP, and scopes explore to session directories, a short before/after post rerunning the 2026-12-01 URL table, stub-resolver rebind and fake-home explore table.
+  evidence: chi/session/operator.py, fix commit, rerun of the scratch scripts (guards.py, rebind.py, explore.py, chain.py)
+  added: 2026-12-01 by the blog routine
