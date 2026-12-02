@@ -436,3 +436,21 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main switches _blocked_host to an is_global allow test, pins the connection to the validated IP, and scopes explore to session directories, a short before/after post rerunning the 2026-12-01 URL table, stub-resolver rebind and fake-home explore table.
   evidence: chi/session/operator.py, fix commit, rerun of the scratch scripts (guards.py, rebind.py, explore.py, chain.py)
   added: 2026-12-01 by the blog routine
+
+- id: bare-python-entrypoint
+  status: published 2026-12-02 /blog/subprocess-filenotfounderror-python-not-found/
+  category: Guide
+  funnel: TOFU
+  query: "subprocess FileNotFoundError python"
+  angle: A bare `python` in a subprocess raises FileNotFoundError where no `python` is on PATH (uv tool envs, python3-only systems); the fix is sys.executable or a {python} placeholder. Wrapped in a shell it becomes exit 127, which an eval harness reads as a wrong answer: chi ran 4 candidates, marked all incorrect, exit 0.
+  evidence: chi/eval/runner.py:31-35,70-78,82-86,101, chi/orchestrator/loop.py:347, angles.md barepython, PEP 394, uv tools docs, Python sys docs, $0 scripted runs 2026-12-02 (uv tool install, PATH = chi shim + python3 only; {python} / bare / sh -c copies of optimize_function)
+  added: 2026-12-02 by the blog routine (yesterday was Deep dive/MOFU; every open topic waited on an unlanded fix, repeated yesterday's funnel, or cannibalized chi-vs-pi; TOFU was 1 of the last 7)
+
+- id: eval-env-error-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "eval harness exit code 127 command not found"
+  angle: Once main stops a run whose baseline fails correctness, treats exit 126/127 from an entrypoint as an environment error, stores the eval detail, and closes a run whose baseline evaluation raised, a short before/after post rerunning the 2026-12-02 bare / sh -c python repros.
+  evidence: chi/eval/runner.py, chi/orchestrator/loop.py:347, fix commit, rerun of the three optimize_function copies with PATH = chi shim + python3 only
+  added: 2026-12-02 by the blog routine
