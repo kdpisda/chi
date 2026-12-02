@@ -34,6 +34,7 @@
 /blog/ssrf-ai-agent-fetch-tool/
 /blog/steer-autonomous-coding-agent-mid-run/
 /blog/stop-coding-agent-looping/
+/blog/subprocess-filenotfounderror-python-not-found/
 /blog/test-agent-harness-without-api-key/
 /blog/use-multiple-llms-together-for-coding/
 /blog/verify-coding-agent-speedup-is-real/
