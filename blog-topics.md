@@ -454,3 +454,22 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main stops a run whose baseline fails correctness, treats exit 126/127 from an entrypoint as an environment error, stores the eval detail, and closes a run whose baseline evaluation raised, a short before/after post rerunning the 2026-12-02 bare / sh -c python repros.
   evidence: chi/eval/runner.py, chi/orchestrator/loop.py:347, fix commit, rerun of the three optimize_function copies with PATH = chi shim + python3 only
   added: 2026-12-02 by the blog routine
+
+- id: popcorn-parse-error-bar
+  status: published 2026-12-03 /blog/parse-benchmark-output-regex-wrong-number/
+  category: Deep dive
+  funnel: MOFU
+  pillar: Evaluation integrity
+  query: "parse benchmark output with regex"
+  angle: PopcornBackend.benchmark parses popcorn-cli text with a first-match regex; on the real 15-shape output it returns 0.7 (the first shape's ± error bar), not the ~636 µs geomean. parse_geomean_us gets it right but has no non-test caller. On leaderboard problems the director's NoiseGuard re-benchmarks through this path, so every apparent win is "noise_verified true". General lesson: structured output, real fixtures, count and scale checks, keep the raw text.
+  evidence: chi/eval/popcorn.py:35-47,82-96, chi/eval/popcorn_score.py:24,40-52, chi/session/director_runner.py:41-58,138, chi/eval/noise.py:35-50, chi/director/loop.py:103-110,143-150, tests/test_popcorn_score.py, tests/test_submission_gate.py:126-129, angles.md popcornparse, $0 runs 2026-12-03 (build_noise_guard on an optimize_function copy with leaderboard + stand-in popcorn script replaying the captured output scaled 0.95-10x; _parse_score format table)
+  added: 2026-12-03 by the blog routine (yesterday was Guide/TOFU; every open topic waited on an unlanded fix, had no new evidence, or cannibalized chi-vs-pi)
+
+- id: popcorn-parse-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "noise guard benchmark parse fix"
+  angle: Once main routes PopcornBackend.benchmark through parse_geomean_us (or rejects guard samples far outside the champion's range), a short before/after post rerunning the 2026-12-03 scaled stand-in table (every row "real improvement" at median 0.7 today).
+  evidence: chi/eval/popcorn.py, chi/eval/popcorn_score.py, fix commit, rerun of the scratch guard script (optimize_function copy + leaderboard/benchmark_cmd pointing at a stand-in popcorn script)
+  added: 2026-12-03 by the blog routine
