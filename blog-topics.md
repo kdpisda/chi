@@ -473,3 +473,49 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main routes PopcornBackend.benchmark through parse_geomean_us (or rejects guard samples far outside the champion's range), a short before/after post rerunning the 2026-12-03 scaled stand-in table (every row "real improvement" at median 0.7 today).
   evidence: chi/eval/popcorn.py, chi/eval/popcorn_score.py, fix commit, rerun of the scratch guard script (optimize_function copy + leaderboard/benchmark_cmd pointing at a stand-in popcorn script)
   added: 2026-12-03 by the blog routine
+
+- id: pin-action-commit-sha
+  status: published 2026-12-15 /blog/pin-github-action-commit-sha-not-tag/
+  category: Case study
+  funnel: TOFU
+  pillar: Build in public
+  query: "pin github action to commit sha"
+  angle: getchi's first PyPI publish failed with 'docker: manifest unknown' because pypa/gh-action-pypi-publish was pinned to the annotated v1.14.2 tag object (a892a5a), not its commit (dc37677). The Docker action builds its image tag from github.action_ref. Timeline from git + Actions API, live ls-remote/rev-parse/cat-file, GHCR manifest status (404 vs 200), and a pin-checker script run on old and current workflows.
+  evidence: commits 07ef3ee, fc700cc; publish runs 30659000122, 30659393726 (failed), 30659558957 (success); PyPI upload 0.1.0 2026-07-31T19:34:16Z; create-docker-action.py + action.yml @ dc37677; ghcr.io manifests 2026-12-15; angles.md tagpin, drafts/2026-11-05.md
+  added: 2026-12-15 by the blog routine (only 3 open topics, all Release posts waiting on unlanded fixes; X log quiet since 11-05)
+
+- id: code-hash-eval-cache
+  status: open
+  category: Deep dive
+  funnel: MOFU
+  query: "cache agent eval results by code hash"
+  angle: What counts as "the same candidate". chi's code hash normalizes CRLF, trailing whitespace and trailing blank lines, so a reformatted copy hits the experiments cache and is never re-benchmarked, while a comment-only edit pays a full eval. When that's right, when it hides a flaky first measurement, and what to hash instead (AST, normalized tokens).
+  evidence: angles.md samecode, chi/ledger hashing code (find the normalizer), chi/eval/runner.py cache lookup, $0 repro on problems/optimize_function. Check overlap with /blog/multi-agent-shared-memory-vs-message-passing/ and /blog/lessons-running-multi-agent-llm-fleet/ first
+  added: 2026-12-15 by the blog routine
+
+- id: agent-evidence-truthiness
+  status: open
+  category: Deep dive
+  funnel: TOFU
+  query: "validate structured output from coding agent"
+  angle: "Evidence is mandatory" was a truthiness test: chi deadend rejected '', {}, [], 0 but accepted "trust me" and true as evidence. A general post on validating what an agent hands back (schema, not truthiness), rerun on current main to see what changed.
+  evidence: angles.md evidencecheck, chi/cli.py deadend/challenge (re-locate lines), $0 CLI repro. Check overlap with /blog/multi-agent-system-repeats-failed-approaches/ first
+  added: 2026-12-15 by the blog routine
+
+- id: block-command-keep-feedback-loop
+  status: open
+  category: Case study
+  funnel: TOFU
+  query: "block a command for an AI agent without breaking it"
+  angle: The first popcorn-cli shim refused every `submit`, but popcorn routes benchmark/test/profile through `submit --mode ...`, so it cut the agents' feedback loop and the live dogfood produced fabricated scores. Guard the irreversible call (--mode leaderboard), not the command name. Old vs current shim replay.
+  evidence: angles.md shimoverblock, commits 10f7362 and 7da84c7, current shim source, drafts/2026-10-19.md. Check overlap with /blog/sandbox-ai-coding-agents-safely/ and /blog/auto-submit-agent-loop-leaderboard/ first
+  added: 2026-12-15 by the blog routine
+
+- id: export-best-candidate
+  status: open
+  category: Guide
+  funnel: BOFU
+  query: "get the best candidate from an agent run"
+  angle: The file on disk is not the winner: coders overwrite and revert the candidate, so after a run the workdir copy may be any version. Where chi keeps the champion's code and how to export it, step by step on the offline example.
+  evidence: angles.md championexport, chi CLI export/status commands (verify they exist on 0.2.0), `chi run examples/offline.yaml` ($0). Check overlap with /blog/inspect-coding-agent-run-history/ first
+  added: 2026-12-15 by the blog routine
