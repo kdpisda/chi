@@ -485,7 +485,7 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   added: 2026-12-15 by the blog routine (only 3 open topics, all Release posts waiting on unlanded fixes; X log quiet since 11-05)
 
 - id: code-hash-eval-cache
-  status: open
+  status: published 2026-12-16 /blog/cache-agent-eval-results-by-code-hash/
   category: Deep dive
   funnel: MOFU
   query: "cache agent eval results by code hash"
