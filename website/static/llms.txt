@@ -33,6 +33,7 @@ Then run `chi` for the terminal session, or `chi run <fleet.yaml>` headless.
 ## Blog
 
 - Blog index: https://getchi.dev/blog/ — guides, mechanisms, and comparisons (RSS: https://getchi.dev/blog/index.xml)
+- Block a Command for an AI Agent Without Breaking Its Loop: https://getchi.dev/blog/block-command-ai-agent-without-breaking-it/
 - Cache Agent Eval Results by Code Hash: What Counts as Same?: https://getchi.dev/blog/cache-agent-eval-results-by-code-hash/
 - Pin GitHub Actions to a Commit SHA, Not the Tag Object's SHA: https://getchi.dev/blog/pin-github-action-commit-sha-not-tag/
 - Parse Benchmark Output With Regex? Mine Read the Error Bar: https://getchi.dev/blog/parse-benchmark-output-regex-wrong-number/

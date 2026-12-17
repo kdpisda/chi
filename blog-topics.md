@@ -503,7 +503,7 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   added: 2026-12-15 by the blog routine
 
 - id: block-command-keep-feedback-loop
-  status: open
+  status: published 2026-12-17 /blog/block-command-ai-agent-without-breaking-it/
   category: Case study
   funnel: TOFU
   query: "block a command for an AI agent without breaking it"
@@ -519,3 +519,12 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: The file on disk is not the winner: coders overwrite and revert the candidate, so after a run the workdir copy may be any version. Where chi keeps the champion's code and how to export it, step by step on the offline example.
   evidence: angles.md championexport, chi CLI export/status commands (verify they exist on 0.2.0), `chi run examples/offline.yaml` ($0). Check overlap with /blog/inspect-coding-agent-run-history/ first
   added: 2026-12-15 by the blog routine
+
+- id: popcorn-shim-gaps-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "agent command guard case sensitive bypass"
+  angle: Once main lowercases the mode in the popcorn shim, treats `--profile`/`--profile-brev` as non-ranked modes, and installs the shim under both `popcorn-cli` and `popcorn`, a short before/after post rerunning the 2026-12-17 replay table (current shim: --profile refused, --mode LEADERBOARD and --mode=Leaderboard passed as ranked, `popcorn` alias resolves to the real binary).
+  evidence: chi/eval/popcorn_shim.py:29-44,61-71, fix commit, rerun of the scratch replay (old/new SHIM_SOURCE + agent_env against a stand-in following popcorn-cli f8d6a39 src/cmd/mod.rs:265, src/service/mod.rs:1129-1135, install.sh:93-100)
+  added: 2026-12-17 by the blog routine
