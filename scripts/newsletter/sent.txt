@@ -10,6 +10,7 @@
 /blog/auto-submit-agent-loop-leaderboard/
 /blog/block-command-ai-agent-without-breaking-it/
 /blog/cache-agent-eval-results-by-code-hash/
+/blog/chi-autoresearch-roadmap-whats-missing/
 /blog/chi-vs-pi-autoresearch-vs-karpathy-autoresearch/
 /blog/coding-agent-edits-its-own-benchmark/
 /blog/coding-agent-loop-without-llm-planner/
