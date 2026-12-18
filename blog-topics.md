@@ -190,7 +190,7 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   evidence: chi/agents/scripted.py, examples/offline.yaml, examples/demo_candidates.json, run it ($0). Must go deeper than /blog/first-autoresearch-loop-no-api-key/
 
 - id: gap-analysis-roadmap
-  status: open
+  status: published 2026-12-18 /blog/chi-autoresearch-roadmap-whats-missing/
   category: Release
   funnel: MOFU
   query: "chi autoresearch roadmap"
