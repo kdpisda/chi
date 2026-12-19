@@ -494,7 +494,7 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   added: 2026-12-15 by the blog routine
 
 - id: agent-evidence-truthiness
-  status: open
+  status: published 2026-12-19 /blog/validate-structured-output-coding-agent/
   category: Deep dive
   funnel: TOFU
   query: "validate structured output from coding agent"
