@@ -42,6 +42,7 @@
 /blog/subprocess-filenotfounderror-python-not-found/
 /blog/test-agent-harness-without-api-key/
 /blog/use-multiple-llms-together-for-coding/
+/blog/validate-structured-output-coding-agent/
 /blog/verify-coding-agent-speedup-is-real/
 /blog/what-is-autoresearch-ai-agents/
 /blog/what-is-chi-autoresearch-harness/
