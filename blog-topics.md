@@ -528,3 +528,21 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main lowercases the mode in the popcorn shim, treats `--profile`/`--profile-brev` as non-ranked modes, and installs the shim under both `popcorn-cli` and `popcorn`, a short before/after post rerunning the 2026-12-17 replay table (current shim: --profile refused, --mode LEADERBOARD and --mode=Leaderboard passed as ranked, `popcorn` alias resolves to the real binary).
   evidence: chi/eval/popcorn_shim.py:29-44,61-71, fix commit, rerun of the scratch replay (old/new SHIM_SOURCE + agent_env against a stand-in following popcorn-cli f8d6a39 src/cmd/mod.rs:265, src/service/mod.rs:1129-1135, install.sh:93-100)
   added: 2026-12-17 by the blog routine
+
+- id: context-guard-unregistered-models
+  status: open
+  category: Deep dive
+  funnel: MOFU
+  query: "llm agent context window overflow local model"
+  angle: chi's litellm_loop ends an iteration at 80% context fill, but it reads the limit from litellm's model registry, and build_adapter never passes the context_limit override, so a model the registry doesn't list (ollama_chat/*, openai/<custom>) runs with the guard off. Verified 2026-12-20 on litellm 1.91.4 with the bundled map: claude-sonnet-4-5 200000, gpt-4o 128000, ollama/llama3 8192, ollama_chat/qwen2.5:1.5b None, openai/my-local-model None. Pair with what the server does on overflow (fetch Ollama's num_ctx docs and date them).
+  evidence: chi/agents/litellm_loop.py:72-91,117-128 (CONTEXT_GUARD 0.8, registry lookup), chi/agents/registry.py build_adapter (no context_limit kwarg), chi/config.py coder fields, LITELLM_LOCAL_MODEL_COST_MAP=True lookup script, a scripted completion_fn run showing context_pct stays None
+  added: 2026-12-20 by the blog routine
+
+- id: local-llm-coding-agent-loop
+  status: open
+  category: Guide
+  funnel: MOFU
+  query: "run coding agent loop with local LLM ollama"
+  angle: Point a chi litellm_loop coder at a local model, step by step, and say plainly what changes: $0 cost so the dollar budget never trips, the context guard is off for unregistered model names, and small models often don't call tools. Needs a real local-model run.
+  evidence: chi/agents/litellm_loop.py, chi/providers/llm.py:19-30 (unpriced -> $0), a real `chi run` against a local Ollama model. Blocked 2026-12-20: auto mode refused starting `ollama serve` and pulling weights inside the routine, so this needs the owner's approval or a pre-provisioned model
+  added: 2026-12-20 by the blog routine
