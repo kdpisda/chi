@@ -530,8 +530,8 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   added: 2026-12-17 by the blog routine
 
 - id: context-guard-unregistered-models
-  status: open
-  category: Deep dive
+  status: published 2026-12-21 /blog/llm-agent-context-overflow-local-model/
+  category: Guide
   funnel: MOFU
   query: "llm agent context window overflow local model"
   angle: chi's litellm_loop ends an iteration at 80% context fill, but it reads the limit from litellm's model registry, and build_adapter never passes the context_limit override, so a model the registry doesn't list (ollama_chat/*, openai/<custom>) runs with the guard off. Verified 2026-12-20 on litellm 1.91.4 with the bundled map: claude-sonnet-4-5 200000, gpt-4o 128000, ollama/llama3 8192, ollama_chat/qwen2.5:1.5b None, openai/my-local-model None. Pair with what the server does on overflow (fetch Ollama's num_ctx docs and date them).
@@ -546,3 +546,12 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Point a chi litellm_loop coder at a local model, step by step, and say plainly what changes: $0 cost so the dollar budget never trips, the context guard is off for unregistered model names, and small models often don't call tools. Needs a real local-model run.
   evidence: chi/agents/litellm_loop.py, chi/providers/llm.py:19-30 (unpriced -> $0), a real `chi run` against a local Ollama model. Blocked 2026-12-20: auto mode refused starting `ollama serve` and pulling weights inside the routine, so this needs the owner's approval or a pre-provisioned model
   added: 2026-12-20 by the blog routine
+
+- id: context-limit-config-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "set context window limit for local model agent loop"
+  angle: Once main lets a coder set context_limit in fleet.yaml (CoderCfg field passed through build_adapter) and/or checks the prompt size before each call, a short before/after post rerunning the 2026-12-21 three-fleet scripted guard repro (local name: context_pct null, 15 calls; gpt-4o: guard at 94% after the call; overflow: coder failed). Note the limit must match the Ollama server's num_ctx, since prompt_eval_count is post-truncation.
+  evidence: chi/agents/litellm_loop.py:71-91,117-131, chi/agents/registry.py:74-78, chi/config.py:10-19, fix commit, rerun of scratch guard.py (start_run with a fake completion_fn on problems/optimize_function)
+  added: 2026-12-21 by the blog routine
