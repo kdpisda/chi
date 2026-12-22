@@ -555,3 +555,21 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main lets a coder set context_limit in fleet.yaml (CoderCfg field passed through build_adapter) and/or checks the prompt size before each call, a short before/after post rerunning the 2026-12-21 three-fleet scripted guard repro (local name: context_pct null, 15 calls; gpt-4o: guard at 94% after the call; overflow: coder failed). Note the limit must match the Ollama server's num_ctx, since prompt_eval_count is post-truncation.
   evidence: chi/agents/litellm_loop.py:71-91,117-131, chi/agents/registry.py:74-78, chi/config.py:10-19, fix commit, rerun of scratch guard.py (start_run with a fake completion_fn on problems/optimize_function)
   added: 2026-12-21 by the blog routine
+
+- id: subprocess-timeout-orphans
+  status: published 2026-12-22 /blog/python-subprocess-timeout-child-processes/
+  category: Deep dive
+  funnel: TOFU
+  query: "python subprocess timeout child processes still running"
+  angle: subprocess.run's timeout kills one process. Workers the candidate started survive, share the CPU with the next measurement, and can make a really faster candidate lose; a timed-out agent CLI's background job can edit and score the next iteration. Fix is a session plus killpg.
+  evidence: chi/eval/runner.py:31-35, chi/eval/sample.py:26, chi/agents/sandbox.py:41-44, Python 3.15 subprocess docs, $0 scripted runs 2026-12-22 (hang x0/x1/x3 then a 2x candidate, 6 runs each; fake agent CLI with a late job)
+  added: 2026-12-22 by the blog routine
+
+- id: timeout-process-group-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "kill process group on timeout benchmark harness"
+  angle: Once main runs eval and agent commands in their own session and kills the group on exit (and kills the named container for the Docker sandbox), a short before/after post rerunning the 2026-12-22 hang table (3 hangs - 12 leftovers, good candidate beat baseline 0 of 6; with killpg 6 of 6) and the late-job agent repro.
+  evidence: chi/eval/runner.py:31-35, chi/eval/sample.py:26, chi/eval/popcorn.py:70,79, chi/agents/sandbox.py:41-44,110-119, fix commit, rerun of the scratch scripts (optimize_function copy with timeout_seconds 2, four-process hanging candidate; fake agent CLI with a 5s job against a 4s iteration timeout)
+  added: 2026-12-22 by the blog routine
