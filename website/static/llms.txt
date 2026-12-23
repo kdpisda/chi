@@ -33,6 +33,7 @@ Then run `chi` for the terminal session, or `chi run <fleet.yaml>` headless.
 ## Blog
 
 - Blog index: https://getchi.dev/blog/ — guides, mechanisms, and comparisons (RSS: https://getchi.dev/blog/index.xml)
+- Turn an Agent Loop's Result Into a Pull Request You Can Merge: https://getchi.dev/blog/agent-loop-result-to-pull-request/
 - Python subprocess Timeout Leaves Child Processes Running: https://getchi.dev/blog/python-subprocess-timeout-child-processes/
 - LLM Agent Context Window Overflow on a Local Model: What Breaks: https://getchi.dev/blog/llm-agent-context-overflow-local-model/
 - Validate Structured Output From a Coding Agent: Beyond Non-Empty: https://getchi.dev/blog/validate-structured-output-coding-agent/

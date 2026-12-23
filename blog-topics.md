@@ -512,11 +512,11 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   added: 2026-12-15 by the blog routine
 
 - id: export-best-candidate
-  status: open
+  status: published 2026-12-23 /blog/agent-loop-result-to-pull-request/
   category: Guide
   funnel: BOFU
-  query: "get the best candidate from an agent run"
-  angle: The file on disk is not the winner: coders overwrite and revert the candidate, so after a run the workdir copy may be any version. Where chi keeps the champion's code and how to export it, step by step on the offline example.
+  query: "turn agent loop result into a pull request"
+  angle: From run directory to merged code. Export the champion, branch from the run's starting commit, run the repo's own tests, put ledger evidence in the commit message. Re-angled 2026-12-23 from "where the champion lives", which /blog/inspect-coding-agent-run-history/ already covers.
   evidence: angles.md championexport, chi CLI export/status commands (verify they exist on 0.2.0), `chi run examples/offline.yaml` ($0). Check overlap with /blog/inspect-coding-agent-run-history/ first
   added: 2026-12-15 by the blog routine
 
@@ -573,3 +573,12 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main runs eval and agent commands in their own session and kills the group on exit (and kills the named container for the Docker sandbox), a short before/after post rerunning the 2026-12-22 hang table (3 hangs - 12 leftovers, good candidate beat baseline 0 of 6; with killpg 6 of 6) and the late-job agent repro.
   evidence: chi/eval/runner.py:31-35, chi/eval/sample.py:26, chi/eval/popcorn.py:70,79, chi/agents/sandbox.py:41-44,110-119, fix commit, rerun of the scratch scripts (optimize_function copy with timeout_seconds 2, four-process hanging candidate; fake agent CLI with a 5s job against a 4s iteration timeout)
   added: 2026-12-22 by the blog routine
+
+- id: session-champion-export-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "export champion from chi session"
+  angle: Once main makes the in-session /champion honor --export (the docs say it does; the handler ignores its args), a short note folded into the next release post.
+  evidence: chi/session/engine.py:800-813, website/content/docs/getting-started.md:60, fix commit, rerun of `/champion --export out.py` (no file written on 2026-12-23)
+  added: 2026-12-23 by the blog routine
