@@ -582,3 +582,30 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main makes the in-session /champion honor --export (the docs say it does; the handler ignores its args), a short note folded into the next release post.
   evidence: chi/session/engine.py:800-813, website/content/docs/getting-started.md:60, fix commit, rerun of `/champion --export out.py` (no file written on 2026-12-23)
   added: 2026-12-23 by the blog routine
+
+- id: sqlite-shared-connection-threads
+  status: published 2026-12-24 /blog/sqlite-check-same-thread-false-thread-safe/
+  category: Case study
+  funnel: TOFU
+  query: "sqlite check_same_thread=False thread safe"
+  angle: The flag removes an exception, not the race. chi needed two fixes two days apart (b1e234e, then the lock in a128515), and the unlocked version returns wrong rows with no error.
+  evidence: chi/store/db.py, chi/store/tasks.py:36-50, commits b1e234e + a128515, drafts/2026-10-26.md, angles.md `heartbeat`, scratch hammer/store/rollback scripts
+  added: 2026-12-24 by the blog routine
+
+- id: agent-loop-busy-spin
+  status: open
+  category: Deep dive
+  funnel: MOFU
+  query: "agent loop calls LLM repeatedly with nothing new"
+  angle: A control loop with no idle path turns an empty round into a paid planner call. Replan only when something moved, and wait when nothing did. Needs a fresh replay before writing; check overlap with coding-agent-loop-without-llm-planner.
+  evidence: angles.md `fastspin`, commit 10fa142, chi/director/loop.py, drafts/2026-10-30.md
+  added: 2026-12-24 by the blog routine
+
+- id: planner-starves-agents
+  status: open
+  category: Deep dive
+  funnel: MOFU
+  query: "multi-agent planner assigns work to same agent"
+  angle: On a stuck round the strategist gives its new direction to sorted(strategies)[0], so one coder churns and the others never move. Replay it, then compare a least-recently-reassigned pick. Check main first, since it may be fixed by then.
+  evidence: angles.md `strategypick`, chi/director/strategy.py, drafts/2026-11-03.md
+  added: 2026-12-24 by the blog routine
