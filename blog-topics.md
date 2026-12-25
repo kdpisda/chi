@@ -593,7 +593,7 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   added: 2026-12-24 by the blog routine
 
 - id: agent-loop-busy-spin
-  status: open
+  status: published 2026-12-25 /blog/agent-loop-calls-llm-with-nothing-new/
   category: Deep dive
   funnel: MOFU
   query: "agent loop calls LLM repeatedly with nothing new"
@@ -609,3 +609,12 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: On a stuck round the strategist gives its new direction to sorted(strategies)[0], so one coder churns and the others never move. Replay it, then compare a least-recently-reassigned pick. Check main first, since it may be fixed by then.
   evidence: angles.md `strategypick`, chi/director/strategy.py, drafts/2026-11-03.md
   added: 2026-12-24 by the blog routine
+
+- id: director-brain-cost-tracking
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "track llm planner cost in agent loop"
+  angle: Once main records the director brain's spend (strategist/researcher CLI calls) as events so cost_ceiling_usd sees it, a short before/after post rerunning the 2026-12-25 busy-spin replay (old loop: 20,001 brain calls in 6s with cumulative_cost $0.00).
+  evidence: chi/session/operator.py:475-485, chi/director/loop.py:183, chi/director/round.py:62-64, fix commit, rerun of scratch replay2.py (pre-fix loop.py from ed1b17b vs main, real Strategist/Researcher, counting brain)
+  added: 2026-12-25 by the blog routine
