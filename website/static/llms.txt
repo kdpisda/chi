@@ -85,6 +85,7 @@ Then run `chi` for the terminal session, or `chi run <fleet.yaml>` headless.
 - Can a Coding Agent Pass Your Correctness Check by Exiting?: https://getchi.dev/blog/agent-passes-correctness-check-exit-code/
 - SQLite check_same_thread=False Isn't Thread Safe on Its Own: https://getchi.dev/blog/sqlite-check-same-thread-false-thread-safe/
 - When an Agent Loop Calls the LLM Repeatedly With Nothing New: https://getchi.dev/blog/agent-loop-calls-llm-with-nothing-new/
+- Rerun a Benchmark Check Until It Passes, and It Will Pass: https://getchi.dev/blog/rerun-benchmark-check-until-it-passes/
 
 ## Legal
 

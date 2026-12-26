@@ -618,3 +618,22 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main records the director brain's spend (strategist/researcher CLI calls) as events so cost_ceiling_usd sees it, a short before/after post rerunning the 2026-12-25 busy-spin replay (old loop: 20,001 brain calls in 6s with cumulative_cost $0.00).
   evidence: chi/session/operator.py:475-485, chi/director/loop.py:183, chi/director/round.py:62-64, fix commit, rerun of scratch replay2.py (pre-fix loop.py from ed1b17b vs main, real Strategist/Researcher, counting brain)
   added: 2026-12-25 by the blog routine
+
+- id: guard-retry-until-pass
+  status: published 2026-12-26 /blog/rerun-benchmark-check-until-it-passes/
+  category: Case study
+  funnel: TOFU
+  pillar: Evaluation integrity
+  query: "rerun benchmark check until it passes"
+  angle: A NoiseGuard refutation demotes the round but leaves the lucky row as ledger champion, so every later round looks improving and re-runs the guard against the old best until one 3-sample median passes. Measured on unchanged code with the real evaluator, guard and Director.
+  evidence: chi/store/ledger.py:58-66, chi/director/review.py:54-55, chi/director/loop.py:103-110,131-134,155-159, chi/eval/noise.py:35-50, chi/session/director_runner.py:27-58, chi/eval/runner.py:122-143, angles.md refutedchamp, $0 runs 2026-12-26 (same.py, guard.py, replay_real.py, replay.py)
+  added: 2026-12-26 by the blog routine (from angles.md refutedchamp; yesterday was Deep dive/MOFU; every open topic waited on an unlanded fix, repeated yesterday's category/funnel, needed a local model, or cannibalized chi-vs-pi)
+
+- id: guard-retry-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "noise guard pooled samples benchmark"
+  angle: Once main pools guard samples per code hash, stores the refuted median as the row's score (or demotes the row), and/or scales promote_margin_pct to measured noise_std, a before/after post rerunning the 2026-12-26 replays (lucky row confirmed in 7/8 real-director runs; identical code passed the guard 21/40 vs its typical score).
+  evidence: chi/director/loop.py:103-110,155-159, chi/eval/noise.py, chi/store/ledger.py:58-66, fix commit, rerun of scratch replay_real.py / guard.py on optimize_function
+  added: 2026-12-26 by the blog routine
