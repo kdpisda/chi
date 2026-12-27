@@ -30,6 +30,7 @@
 /blog/llm-agent-context-overflow-local-model/
 /blog/maximize-metric-coding-agent-loop/
 /blog/multi-agent-fleet-crash-recovery/
+/blog/multi-agent-planner-assigns-same-agent/
 /blog/multi-agent-shared-memory-vs-message-passing/
 /blog/multi-agent-system-repeats-failed-approaches/
 /blog/noisy-benchmark-hides-real-improvements/
