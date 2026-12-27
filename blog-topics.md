@@ -602,7 +602,7 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   added: 2026-12-24 by the blog routine
 
 - id: planner-starves-agents
-  status: open
+  status: published 2026-12-27 /blog/multi-agent-planner-assigns-same-agent/
   category: Deep dive
   funnel: MOFU
   query: "multi-agent planner assigns work to same agent"
@@ -637,3 +637,12 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main pools guard samples per code hash, stores the refuted median as the row's score (or demotes the row), and/or scales promote_margin_pct to measured noise_std, a before/after post rerunning the 2026-12-26 replays (lucky row confirmed in 7/8 real-director runs; identical code passed the guard 21/40 vs its typical score).
   evidence: chi/director/loop.py:103-110,155-159, chi/eval/noise.py, chi/store/ledger.py:58-66, fix commit, rerun of scratch replay_real.py / guard.py on optimize_function
   added: 2026-12-26 by the blog routine
+
+- id: strategist-rotation-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "rotate planner directions across agents"
+  angle: Once main picks the reassigned coder by least-recently-reassigned (optionally weighted by per-coder scores from experiments.author), lists every coder's current direction in the steering block instead of only the newest, and addresses each coder by id in its own prompt (litellm_loop has no agent id today), a short before/after post rerunning the 2026-12-27 replay (10 stuck rounds: alphabetical 0/10/0, worst-score 0/0/10, rotation 3/4/3). Also fold in the concepts.md wording ("weakest coder", "per-coder progress" in the digest).
+  evidence: chi/director/strategy.py:66-70, chi/director/types.py:22-31, chi/agents/litellm_loop.py:44-64, website/content/docs/concepts.md:20-30, fix commit, rerun of scratch replay.py (real Director/Strategist/Store, stub fleet slice + stub brain, coders codex/claude/gemini)
+  added: 2026-12-27 by the blog routine

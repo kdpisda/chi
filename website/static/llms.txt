@@ -86,6 +86,7 @@ Then run `chi` for the terminal session, or `chi run <fleet.yaml>` headless.
 - SQLite check_same_thread=False Isn't Thread Safe on Its Own: https://getchi.dev/blog/sqlite-check-same-thread-false-thread-safe/
 - When an Agent Loop Calls the LLM Repeatedly With Nothing New: https://getchi.dev/blog/agent-loop-calls-llm-with-nothing-new/
 - Rerun a Benchmark Check Until It Passes, and It Will Pass: https://getchi.dev/blog/rerun-benchmark-check-until-it-passes/
+- Multi-Agent Planner Assigns Work to the Same Agent Every Time: https://getchi.dev/blog/multi-agent-planner-assigns-same-agent/
 
 ## Legal
 
