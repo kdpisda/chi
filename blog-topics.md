@@ -646,3 +646,22 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main picks the reassigned coder by least-recently-reassigned (optionally weighted by per-coder scores from experiments.author), lists every coder's current direction in the steering block instead of only the newest, and addresses each coder by id in its own prompt (litellm_loop has no agent id today), a short before/after post rerunning the 2026-12-27 replay (10 stuck rounds: alphabetical 0/10/0, worst-score 0/0/10, rotation 3/4/3). Also fold in the concepts.md wording ("weakest coder", "per-coder progress" in the digest).
   evidence: chi/director/strategy.py:66-70, chi/director/types.py:22-31, chi/agents/litellm_loop.py:44-64, website/content/docs/concepts.md:20-30, fix commit, rerun of scratch replay.py (real Director/Strategist/Store, stub fleet slice + stub brain, coders codex/claude/gemini)
   added: 2026-12-27 by the blog routine
+
+- id: benchmark-min-or-median
+  status: published 2026-12-28 /blog/benchmark-minimum-or-median/
+  category: Guide
+  funnel: TOFU
+  pillar: Evaluation integrity
+  query: "benchmark minimum or median"
+  angle: Which statistic to report from repeated timings, measured. Minimum finds a real 5% gain on a busy host where the median misses 9 of 56; both approve a candidate that is slow on 30% of calls, and only the mean charges for it.
+  evidence: chi/eval/runner.py:122-144, problems/optimize_function/bench.py, timeit docs, pyperf docs, arXiv 1608.04295, scratch timing runs 2026-12-28 (900 quiet + 284 busy rounds, real evaluator replay)
+  added: 2026-12-28 by the blog routine
+
+- id: noise-std-warning
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "benchmark standard deviation warning bimodal timings"
+  angle: Once main surfaces experiments.noise_std (in chi ledger / chi champion, or as a warning when a champion's spread is far above the baseline's) and/or lets problem.yaml choose the statistic, a short before/after post rerunning the 2026-12-28 spiky candidate (beat the baseline 30/40 through the real evaluator; noise_std over 1 ms in 39/40 vs 3/40 for the baseline).
+  evidence: chi/eval/runner.py:142-144, chi/store/schema.sql noise_std (written, never read outside the eval cache), fix commit, rerun of the scratch evalchi.py
+  added: 2026-12-28 by the blog routine
