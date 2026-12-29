@@ -16,6 +16,7 @@
 /blog/chi-autoresearch-roadmap-whats-missing/
 /blog/chi-vs-pi-autoresearch-vs-karpathy-autoresearch/
 /blog/coding-agent-edits-its-own-benchmark/
+/blog/coding-agent-environment-variables-api-keys/
 /blog/coding-agent-loop-without-llm-planner/
 /blog/coding-agent-overfits-benchmark/
 /blog/detect-agent-loop-plateau-rules/
