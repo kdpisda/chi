@@ -665,3 +665,22 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main surfaces experiments.noise_std (in chi ledger / chi champion, or as a warning when a champion's spread is far above the baseline's) and/or lets problem.yaml choose the statistic, a short before/after post rerunning the 2026-12-28 spiky candidate (beat the baseline 30/40 through the real evaluator; noise_std over 1 ms in 39/40 vs 3/40 for the baseline).
   evidence: chi/eval/runner.py:142-144, chi/store/schema.sql noise_std (written, never read outside the eval cache), fix commit, rerun of the scratch evalchi.py
   added: 2026-12-28 by the blog routine
+
+- id: env-vars-api-keys
+  status: published 2026-12-29 /blog/coding-agent-environment-variables-api-keys/
+  category: Deep dive
+  funnel: MOFU
+  pillar: Safety
+  query: "coding agent environment variables API keys"
+  angle: Every subprocess in an agent loop inherits the loop's provider keys, including the code being benchmarked. A careless error message sends a key to the model provider. `env -i` in problem.yaml fixes the environment path; files and /proc stay open.
+  evidence: chi/userconfig.py:165-172, chi/eval/runner.py:31-35, chi/eval/popcorn_shim.py:74-88, Claude Code and Codex docs, scratch runs 2026-12-29 with fake keys
+  added: 2026-12-29 by the blog routine
+
+- id: eval-env-allowlist-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "benchmark subprocess env allowlist api keys"
+  angle: Once main starts evaluator commands with an allowlisted environment (and gives coders an env setting in fleet.yaml), a short before/after post rerunning the 2026-12-29 fake-key probes (default - both keys visible in 5 of 5 samples and in the run_eval tool result; `env -i` - none).
+  evidence: chi/eval/runner.py:31-35, chi/config.py CoderCfg, fix commit, rerun of the scratch probe and crash candidates on an optimize_function copy
+  added: 2026-12-29 by the blog routine
