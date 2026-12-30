@@ -684,3 +684,22 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main starts evaluator commands with an allowlisted environment (and gives coders an env setting in fleet.yaml), a short before/after post rerunning the 2026-12-29 fake-key probes (default - both keys visible in 5 of 5 samples and in the run_eval tool result; `env -i` - none).
   evidence: chi/eval/runner.py:31-35, chi/config.py CoderCfg, fix commit, rerun of the scratch probe and crash candidates on an optimize_function copy
   added: 2026-12-29 by the blog routine
+
+- id: stale-pyc-same-second
+  status: published 2026-12-30 /blog/python-running-old-code-stale-pyc/
+  category: Guide
+  funnel: TOFU
+  pillar: Evaluation integrity
+  query: "python running old code after edit"
+  angle: A same-size edit in the same second reuses a stale .pyc, so a benchmark can score code it never ran. Which fixes work (-B from the first run, runpy) and which don't (-B late, waiting, --check-hash-based-pycs).
+  evidence: Python import and cmdline docs, CPython _bootstrap_external.py, chi/eval/runner.py, problems/optimize_function, scratch runs 2026-12-30
+  added: 2026-12-30 by the blog routine
+
+- id: stale-pyc-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "benchmark harness stale pyc candidate"
+  angle: Once main loads candidates from source in the example packs (or clears __pycache__ before each evaluation), a short before/after post rerunning the 2026-12-30 replay (default - broken code passed 8 of 15 runs, champion in 6).
+  evidence: problems/*/check.py and bench.py, chi/eval/runner.py, fix commit, rerun of the scripted `+=` / `-=` replay
+  added: 2026-12-30 by the blog routine

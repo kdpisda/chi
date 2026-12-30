@@ -89,6 +89,7 @@ Then run `chi` for the terminal session, or `chi run <fleet.yaml>` headless.
 - Multi-Agent Planner Assigns Work to the Same Agent Every Time: https://getchi.dev/blog/multi-agent-planner-assigns-same-agent/
 - Benchmark: Minimum or Median? 1,184 Rounds of Timings: https://getchi.dev/blog/benchmark-minimum-or-median/
 - Coding Agent Environment Variables: Who Sees Your API Keys?: https://getchi.dev/blog/coding-agent-environment-variables-api-keys/
+- Python Running Old Code After an Edit? Check the Stale .pyc: https://getchi.dev/blog/python-running-old-code-stale-pyc/
 
 ## Legal
 
