@@ -38,6 +38,7 @@
 /blog/noisy-benchmark-hides-real-improvements/
 /blog/parse-benchmark-output-regex-wrong-number/
 /blog/pin-github-action-commit-sha-not-tag/
+/blog/python-running-old-code-stale-pyc/
 /blog/python-subprocess-timeout-child-processes/
 /blog/rerun-benchmark-check-until-it-passes/
 /blog/resume-coding-agent-run-after-crash/
