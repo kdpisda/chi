@@ -703,3 +703,22 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main loads candidates from source in the example packs (or clears __pycache__ before each evaluation), a short before/after post rerunning the 2026-12-30 replay (default - broken code passed 8 of 15 runs, champion in 6).
   evidence: problems/*/check.py and bench.py, chi/eval/runner.py, fix commit, rerun of the scripted `+=` / `-=` replay
   added: 2026-12-30 by the blog routine
+
+- id: parse-claude-stream-json
+  status: published 2027-01-01 /blog/parse-claude-code-stream-json/
+  category: Deep dive
+  funnel: MOFU
+  pillar: Loop reliability
+  query: "parse claude code stream-json output"
+  angle: Three quiet misreadings of `claude -p --output-format stream-json` - input_tokens leaves out cached input, one response spans several assistant lines with the same id, and a killed run has no result line. chi makes the first and third. Tested parser included.
+  evidence: chi/agents/json_stream.py:69-104,164-201, chi/director/round.py:62-64, real Claude Code 2.1.358 against a local stub Messages API with a fake key 2027-01-01, code.claude.com headless / cost-tracking / agent-loop docs
+  added: 2027-01-01 by the blog routine
+
+- id: stream-json-accounting-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "track claude -p token usage after timeout"
+  angle: Once main counts cached input in json_stream token totals, records a timed-out iteration's cost as unknown (with an input-token floor from the streamed messages), and counts undecodable lines, a short before/after post rerunning the 2027-01-01 stub runs (today - finished run stored 24 of 46,024 input tokens; timed-out run stored 0 tokens and $0.00 after 23,012 reported).
+  evidence: chi/agents/json_stream.py:69-104,170-201, chi/director/round.py:62-64, fix commit, rerun of the scratch stub.py runs through chi run with the real claude CLI
+  added: 2027-01-01 by the blog routine

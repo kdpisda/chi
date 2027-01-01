@@ -90,6 +90,7 @@ Then run `chi` for the terminal session, or `chi run <fleet.yaml>` headless.
 - Benchmark: Minimum or Median? 1,184 Rounds of Timings: https://getchi.dev/blog/benchmark-minimum-or-median/
 - Coding Agent Environment Variables: Who Sees Your API Keys?: https://getchi.dev/blog/coding-agent-environment-variables-api-keys/
 - Python Running Old Code After an Edit? Check the Stale .pyc: https://getchi.dev/blog/python-running-old-code-stale-pyc/
+- Parse Claude Code stream-json Output Without Losing Tokens: https://getchi.dev/blog/parse-claude-code-stream-json/
 
 ## Legal
 
