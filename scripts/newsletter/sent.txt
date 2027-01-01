@@ -37,6 +37,7 @@
 /blog/multi-agent-system-repeats-failed-approaches/
 /blog/noisy-benchmark-hides-real-improvements/
 /blog/parse-benchmark-output-regex-wrong-number/
+/blog/parse-claude-code-stream-json/
 /blog/pin-github-action-commit-sha-not-tag/
 /blog/python-running-old-code-stale-pyc/
 /blog/python-subprocess-timeout-child-processes/
