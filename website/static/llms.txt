@@ -91,6 +91,7 @@ Then run `chi` for the terminal session, or `chi run <fleet.yaml>` headless.
 - Coding Agent Environment Variables: Who Sees Your API Keys?: https://getchi.dev/blog/coding-agent-environment-variables-api-keys/
 - Python Running Old Code After an Edit? Check the Stale .pyc: https://getchi.dev/blog/python-running-old-code-stale-pyc/
 - Parse Claude Code stream-json Output Without Losing Tokens: https://getchi.dev/blog/parse-claude-code-stream-json/
+- Run Benchmarks in Parallel? Your Coding Agents Skew the Scores: https://getchi.dev/blog/run-benchmarks-in-parallel-coding-agents/
 
 ## Legal
 

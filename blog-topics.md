@@ -722,3 +722,21 @@ late), 3 MOFU (how chi solves it), 1 BOFU (install, get started, compare).
   angle: Once main counts cached input in json_stream token totals, records a timed-out iteration's cost as unknown (with an input-token floor from the streamed messages), and counts undecodable lines, a short before/after post rerunning the 2027-01-01 stub runs (today - finished run stored 24 of 46,024 input tokens; timed-out run stored 0 tokens and $0.00 after 23,012 reported).
   evidence: chi/agents/json_stream.py:69-104,170-201, chi/director/round.py:62-64, fix commit, rerun of the scratch stub.py runs through chi run with the real claude CLI
   added: 2027-01-01 by the blog routine
+
+- id: parallel-agents-benchmark-contention
+  status: published 2027-01-02 /blog/run-benchmarks-in-parallel-coding-agents/
+  category: Guide
+  funnel: TOFU
+  query: "run benchmarks in parallel"
+  angle: Agents sharing a machine time each other. Measure the contention, show real speedups scored as losses, and serialize the benchmark with flock -F.
+  evidence: chi/orchestrator/loop.py (one thread per coder, baseline measured first, no eval lock), chi/eval/runner.py, scripted fleets of 1/4/8 through start_run, flock timeout test
+  added: 2027-01-02 by the blog routine
+
+- id: eval-lock-fix
+  status: open
+  category: Release
+  funnel: BOFU
+  query: "serialize benchmarks across parallel agents"
+  angle: Once main serializes benchmark commands across a fleet's coders (or warns when they overlap), a short before/after post rerunning the 2027-01-02 fleet table (8 agents - 18 of 20 real 20% speedups scored slower than the baseline; flock -F - 1 of 20).
+  evidence: chi/eval/runner.py, chi/orchestrator/loop.py, fix commit, rerun of scratch fleet.py (16 candidates, 4 with 20% less work, 5 shuffled runs per setup)
+  added: 2027-01-02 by the blog routine
